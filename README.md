@@ -1,6 +1,8 @@
 # Puffball Drop
 
-**[Play it in your browser](https://huanghannah123.github.io/puffball-drop/)**
+**[Play it in your browser](https://huanghannah123.github.io/STEMportfolio/puffball-drop/)**
+
+I made this game during Girls Who Code. It is also part of my [portfolio](https://huanghannah123.github.io/STEMportfolio/).
 
 A cartoon drop-and-merge physics puzzle I built from scratch in vanilla JavaScript and HTML canvas.
 No game engine, no physics library and no image files: the physics engine, the ten characters and all
