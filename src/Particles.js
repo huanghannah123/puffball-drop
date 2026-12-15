@@ -1,8 +1,6 @@
-/**
- * Visual effects built with inheritance + polymorphism:
- * Particle is the base class; subclasses override update()/draw().
- * ParticleSystem only talks to the base-class interface.
- */
+// The effects when balls merge: sparks, a ring, and the points popping up.
+// Particle is the main class and the others extend it.
+
 class Particle {
   constructor(x, y, vx, vy, life) {
     this.x = x;
@@ -17,7 +15,7 @@ class Particle {
     return this.age < this.life;
   }
 
-  /** 0 at birth, 1 at death. */
+  // 0 when it starts and 1 when it is done
   get progress() {
     return Math.min(1, this.age / this.life);
   }
@@ -33,7 +31,7 @@ class Particle {
   }
 }
 
-/** Little stars that burst out of a merge and fall. */
+// Little stars that fly out
 class SparkParticle extends Particle {
   constructor(x, y, color, speed) {
     const a = Math.random() * Math.PI * 2;
@@ -62,7 +60,7 @@ class SparkParticle extends Particle {
   }
 }
 
-/** Expanding soft ring at the merge point. */
+// A circle that gets bigger and fades away
 class RingParticle extends Particle {
   constructor(x, y, radius, color) {
     super(x, y, 0, 0, 0.35);
@@ -83,7 +81,7 @@ class RingParticle extends Particle {
   }
 }
 
-/** Floating "+points" text. */
+// The "+points" text that floats up
 class ScorePopup extends Particle {
   constructor(x, y, text) {
     super(x, y, 0, -60, 0.9);
@@ -93,18 +91,18 @@ class ScorePopup extends Particle {
   draw(ctx) {
     ctx.save();
     ctx.globalAlpha = 1 - this.progress;
-    ctx.font = 'bold 20px "Trebuchet MS", sans-serif';
+    ctx.font = 'bold 20px "Courier New", monospace';
     ctx.textAlign = 'center';
     ctx.lineWidth = 4;
     ctx.strokeStyle = '#ffffff';
-    ctx.fillStyle = '#d14d84';
+    ctx.fillStyle = 'black';
     ctx.strokeText(this.text, this.x, this.y);
     ctx.fillText(this.text, this.x, this.y);
     ctx.restore();
   }
 }
 
-/** Big celebration banner when the hero is made. */
+// The "You made Poppy!" message
 class HeroBanner extends Particle {
   constructor(x, y, text) {
     super(x, y, 0, 0, 2.2);
@@ -113,27 +111,27 @@ class HeroBanner extends Particle {
 
   draw(ctx) {
     const p = this.progress;
-    const pop = p < 0.15 ? p / 0.15 : 1; // scale in
+    const pop = p < 0.15 ? p / 0.15 : 1;
     ctx.save();
     ctx.globalAlpha = p > 0.75 ? (1 - p) / 0.25 : 1;
     ctx.translate(this.x, this.y);
     ctx.scale(pop, pop);
     ctx.rotate(Math.sin(this.age * 6) * 0.04);
-    ctx.font = 'bold 34px "Trebuchet MS", sans-serif';
+    ctx.font = 'bold 34px "Courier New", monospace';
     ctx.textAlign = 'center';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#ffffff';
-    ctx.fillStyle = '#e8679e';
+    ctx.fillStyle = 'black';
     ctx.strokeText(this.text, 0, 0);
     ctx.fillText(this.text, 0, 0);
     ctx.restore();
   }
 }
 
+// Keeps a list of all the effects and removes the ones that are done
 class ParticleSystem {
   constructor() {
-    /** @type {Particle[]} */
     this.particles = [];
   }
 
@@ -141,6 +139,7 @@ class ParticleSystem {
     this.particles.push(p);
   }
 
+  // Effects for a normal merge
   emitMerge(x, y, radius, color, points) {
     this.add(new RingParticle(x, y, radius, color));
     const count = 8 + Math.floor(radius / 8);
@@ -148,9 +147,9 @@ class ParticleSystem {
     this.add(new ScorePopup(x, y - radius * 0.3, `+${points}`));
   }
 
+  // Lots of sparks for making Poppy
   emitHero(x, y, bannerX, bannerY) {
-    const colors = ['#ff4f8b', '#ffd34d', '#2bb7a8', '#ffffff', '#a387e3'];
-    for (let i = 0; i < 60; i++) this.add(new SparkParticle(x, y, colors[i % colors.length], 520));
+    for (let i = 0; i < 60; i++) this.add(new SparkParticle(x, y, 'black', 520));
     this.add(new HeroBanner(bannerX, bannerY, 'You made Poppy!'));
   }
 
