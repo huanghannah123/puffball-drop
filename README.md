@@ -1,6 +1,8 @@
 # Kirby Game
 
-**[Play it here](https://huanghannah123.github.io/puffball-drop/)**
+**[Play it here](https://huanghannah123.github.io/STEMportfolio/kirby-game/)**
+
+I made this game during Girls Who Code. It is also part of my [portfolio](https://huanghannah123.github.io/STEMportfolio/).
 
 This is a puzzle game I made with JavaScript. You drop characters into a jar, and when 2 of the same one touch, they merge into a bigger one. The goal is to make Poppy, the biggest one, before the jar fills up.
 
