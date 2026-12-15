@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>Puffball Drop</title>
-  <meta name="claude:search" content="A cartoon drop-and-merge physics puzzle game with cute pastel puffball characters. Aim and drop puffballs into a jar; two of the same kind merge into a bigger one. Similar to watermelon-merge style games, drawn entirely with canvas shapes." />
+  <title>Kirby Game</title>
+  <meta name="description" content="Drop the characters into the jar, match 2 of the same one, and try to make Poppy. A puzzle game by Hannah Huang." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="shell">
-    <canvas id="game" aria-label="Puffball Drop game board"></canvas>
+    <canvas id="game" aria-label="Kirby Game game board"></canvas>
     <div class="controls">
       <button id="restart-btn" type="button">Restart (R)</button>
       <button id="mute-btn" type="button">Sound: on (M)</button>
@@ -17,7 +17,7 @@
     <p class="hint">Move to aim, click or tap to drop. Match two of the same puffball to merge them into the next one. Your goal: make Poppy, the caped hero!</p>
   </main>
 
-  <!-- Classic scripts (not ES modules) so the game also runs by double-clicking index.html. Order matters. -->
+  <!-- The order matters. Each file uses the ones above it. -->
   <script src="src/characters.js"></script>
   <script src="src/CharacterType.js"></script>
   <script src="src/Ball.js"></script>
