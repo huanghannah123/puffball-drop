@@ -80,8 +80,3 @@ If you get 2 Poppys to touch, they disappear and you get 220 points.
 **Classes.** Each part of the game has its own class. Every ball in the jar is a `Ball` object with its own position and speed. The sparks, the ring, and the score pop-ups all extend one `Particle` class, so they share the same code for moving and disappearing.
 
 **Best score.** It is saved in your browser with `localStorage`, so it is still there when you come back.
-
-## Things I could add
-
-- A list of the top 5 scores
-- A pause button
